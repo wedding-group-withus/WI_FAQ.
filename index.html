@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="오직 두 분만을 위한 고품격 단독 베뉴, 웨딩그룹 위더스 안양점의 품격 있는 고객 안내 FAQ 서비스입니다. 하객 및 예비부부를 위한 프리미엄 디지털 컨시어지를 만나보세요.">
+  <meta property="og:title" content="웨딩그룹 위더스 안양점 - 프리미엄 컨시어지 FAQ">
+  <meta property="og:description" content="오직 두 분만을 위한 고품격 단독 베뉴, 위더스 안양점의 1,000대 주차, 70분 여유로운 분리예식, 뷔페 등 모든 정보를 손쉽게 확인하세요.">
+  <meta property="og:image" content="./assets/hero_bg.png">
+  <title>웨딩그룹 위더스 안양 - 프리미엄 컨시어지 FAQ</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Minimal Premium Brand Header -->
+  <header class="brand-header">
+    <div class="brand-header-content">
+      <span class="brand-subtitle">WITHUS WEDDING</span>
+      <h1 class="brand-title">FAQ</h1>
+      <div class="brand-divider"></div>
+      <p class="brand-desc">웨딩그룹 위더스 안양 프리미엄 AI 디지털 컨시어지</p>
+    </div>
+  </header>
+
+  <!-- Navigation Mode Bar -->
+  <div class="mode-navigation-wrapper">
+    <div class="mode-navigation">
+      <button class="mode-btn active" id="btn-guest" onclick="switchMode('guest')">
+        <i class="fa-solid fa-users"></i>
+        <span>하객으로 오셨나요?</span>
+        <span class="mode-badge">하객 모드</span>
+      </button>
+      <button class="mode-btn" id="btn-couple" onclick="switchMode('couple')">
+        <i class="fa-solid fa-heart"></i>
+        <span>예식을 준비하시나요?</span>
+        <span class="mode-badge">신랑신부 모드</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <!-- Live Smart Search & Chips -->
+    <section class="search-section">
+      <div class="search-bar-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="faq-search" placeholder="Search" oninput="handleSearch()">
+        <button class="clear-search-btn" id="clear-search" onclick="clearSearch()" style="display: none;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button class="ai-ask-btn" onclick="triggerAiAssistant()" title="실시간 AI 비서 답변받기">
+          <i class="fa-solid fa-wand-magic-sparkles animate-sparkle"></i>
+          <span>AI 검색</span>
+        </button>
+      </div>
+      <div class="search-chips" id="search-chips">
+        <!-- Generated dynamically based on mode -->
+      </div>
+      
+      <!-- AI Digital Concierge Response Area -->
+      <div id="ai-assistant-container" class="ai-assistant-wrapper" style="display: none;">
+        <!-- Loaded dynamically in index.js -->
+      </div>
+    </section>
+
+    <!-- Marketing Synergy Banner: AI Mobile Invitation Card -->
+    <section class="marketing-banner">
+      <div class="banner-card">
+        <div class="banner-glow"></div>
+        <div class="banner-icon-area">
+          <i class="fa-solid fa-envelope-open-text animated-envelope"></i>
+        </div>
+        <div class="banner-info">
+          <span class="banner-tag">WITHUS X MARRYWELL<br><span class="coop-label">COOPERATION</span></span>
+          <h3 class="banner-title">
+            <span class="banner-title-line">감각적인 신랑 신부의 특별한 시작,</span>
+            <span class="banner-title-line gold-text">우리 만의 AI 모바일 청첩장 만들기</span>
+          </h3>
+          <p class="banner-desc">위더스 고객님만을 위한<br>최고급 커스텀 AI청첩장 서비스를 지금 경험해 보세요</p>
+        </div>
+        <div class="banner-action">
+          <a href="https://ai.marrywell.co.kr/?ref=MW-FRAZ" target="_blank" class="banner-btn">
+            <span>[💌 AI 청첩장 만들기]</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toggle FAQ Drawer Button -->
+    <div class="toggle-list-wrapper">
+      <button id="toggle-faq-list-btn" class="toggle-list-btn" onclick="toggleFaqList()">
+        <span>전체 FAQ 리스트 보기</span>
+        <i class="fa-solid fa-chevron-down toggle-arrow"></i>
+      </button>
+    </div>
+
+    <!-- Collapsible FAQ Drawer Content -->
+    <div id="faq-drawer-content" class="faq-drawer-content" style="display: none;">
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs-container">
+        <div class="category-tabs" id="category-tabs">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- FAQ Accordion Area -->
+      <section class="faq-container">
+        <div class="faq-list" id="faq-list">
+          <!-- Rendered dynamically via javascript with luxury transitions -->
+        </div>
+        <div class="no-results" id="no-results" style="display: none;">
+          <i class="fa-solid fa-circle-question no-results-icon"></i>
+          <h4>검색 결과가 없습니다.</h4>
+          <p>다른 키워드나 초성으로 다시 검색해 주세요. 혹은 하단의 상담실로 직접 문의해 주시면 정성껏 답변 드리겠습니다.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Premium Premium Info Summary Block (Brand Marketing value) -->
+  <section class="brand-summary-section">
+    <div class="brand-summary-container">
+      <div class="brand-item">
+        <i class="fa-solid fa-hotel brand-icon"></i>
+        <h4>안양 유일 단독 베뉴</h4>
+        <p>복합 빌딩과 차별화된 오직 예식만을 위한 웨딩 전용 단독 랜드마크 건물</p>
+      </div>
+      <div class="brand-item">
+        <i class="fa-solid fa-square-p brand-icon"></i>
+        <h4>최대 1,000대 초대형 주차</h4>
+        <p>내·외부 넓은 주차 공간 완비 및 모든 하객 2시간 편안한 무료 주차</p>
+      </div>
+      <div class="brand-item">
+        <i class="fa-solid fa-utensils brand-icon"></i>
+        <h4>170여종 명장 뷔페</h4>
+        <p>최고급 제철 식재료로 엄선하여 정성껏 올리는 품격 있는 호텔식 연회</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Information -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span class="footer-brand">WEDDING GROUP WITHUS</span>
+        <span class="footer-branch">ANYANG</span>
+      </div>
+      <p class="footer-info">
+        <span class="footer-info-item"><strong class="gold-text">주소 :</strong> 경기도 안양시 만안구 안양로 104 (1호선 명학역 1번 출구 도보 2~5분)</span><br>
+        <span class="footer-info-item"><strong class="gold-text">고객 상담실 :</strong> <a href="tel:031-468-6600">031-468-6600</a> (화~일 09:30 ~ 19:00, 매주 월요일 전사 휴무로 상담 불가)</span>
+      </p>
+      <div class="footer-divider"></div>
+      <p class="copyright">© 2026 WEDDING GROUP WITHUS ANYANG. All Rights Reserved. Designed for Luxury Experience.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Premium Quick Actions Nav (Digital Concierge) -->
+  <div class="floating-concierge">
+    <div class="concierge-trigger" id="concierge-trigger" onclick="toggleConciergeMenu()">
+      <!-- AI Glow Effect Background -->
+      <div class="orb-glow"></div>
+      
+      <!-- AI Orbiting Rings (Burgundy & Gold) -->
+      <div class="orb-ring ring-burgundy"></div>
+      <div class="orb-ring ring-gold"></div>
+      
+      <!-- Pulsing Wave Ripple Rings -->
+      <div class="orb-ripple"></div>
+      
+      <!-- Inner Premium AI Core (Pebble Shape) -->
+      <div class="orb-core"></div>
+    </div>
+    
+    <div class="concierge-menu" id="concierge-menu">
+      <a href="tel:031-468-6600" class="concierge-item phone" id="concierge-phone-btn" title="전화 바로걸기" onclick="handlePhoneAction(event)">
+        <i class="fa-solid fa-phone"></i>
+        <span class="tooltip-text">상담실 전화연결</span>
+      </a>
+      <a href="https://map.naver.com/" target="_blank" class="concierge-item map" id="naver-map-btn" title="네이버 지도 오시는길">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span class="tooltip-text">실시간 길찾기</span>
+      </a>
+      <a href="https://www.withusay.co.kr/reservation/wedding/" target="_blank" class="concierge-item rsvp" title="상담 및 잔여타임 문의">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span class="tooltip-text">공식 상담 예약</span>
+      </a>
+      <button class="concierge-item share" onclick="shareFaqLink()" title="공유하기">
+        <i class="fa-solid fa-share-nodes"></i>
+        <span class="tooltip-text">링크 복사하기</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RSVP 간편 상담 신청 모달 오버레이 -->
+  <div class="rsvp-modal-overlay" id="rsvp-modal" onclick="closeRsvpModalOnOverlay(event)">
+    <div class="rsvp-modal-card">
+      <button class="close-modal-btn" onclick="closeRsvpModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="rsvp-modal-header">
+        <span class="modal-gold-tag">CONSULTING RSVP</span>
+        <h3>위더스 안양 간편 상담 신청</h3>
+        <p>인생에서 가장 찬란하게 빛날 하루, 최고의 격조와 기품으로 약속드립니다.</p>
+      </div>
+
+      <form id="rsvp-form" class="rsvp-form" onsubmit="submitRsvpForm(event)">
+        <div class="form-group">
+          <label for="rsvp-name">성함 <span class="required">*</span></label>
+          <input type="text" id="rsvp-name" placeholder="신랑 또는 신부님의 성함을 입력해 주세요." required>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvp-phone">연락처 <span class="required">*</span></label>
+          <input type="tel" id="rsvp-phone" placeholder="예: 010-1234-5678" required>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="rsvp-date">희망 예식 시기</label>
+            <input type="month" id="rsvp-date">
+          </div>
+          <div class="form-group">
+            <label for="rsvp-hall">희망 예식홀</label>
+            <select id="rsvp-hall">
+              <option value="none">선택해 주세요</option>
+              <option value="bella">6층 벨라홀 (그리너리, 러블리)</option>
+              <option value="meriel">9층 메리엘홀 (웅장함, 호텔식)</option>
+              <option value="any">전체 홀 상담 희망</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvp-notes">상담 및 요청 사항 (자유 기재)</label>
+          <textarea id="rsvp-notes" rows="3" placeholder="기타 궁금하신 사항이나 희망 보증인원 등을 입력해주시면 더욱 맞춤화된 견적 상담을 준비하겠습니다."></textarea>
+        </div>
+
+        <div class="form-policy">
+          <input type="checkbox" id="rsvp-policy" required>
+          <label for="rsvp-policy">개인정보 수집 및 상담 활용 동의 (필수)</label>
+        </div>
+
+        <button type="submit" class="rsvp-submit-btn">
+          <span>프리미엄 상담 예약 신청</span>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
